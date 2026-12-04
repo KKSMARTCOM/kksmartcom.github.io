@@ -9,7 +9,7 @@
   var actions={
     toggleServices:function(b){toggle('menu-services',b)},
     toggleCompany:function(b){toggle('menu-entreprise',b)},
-    toggleLang:function(){var en=document.body.dataset.lang==='en';try{localStorage.setItem('kk-lang',en?'fr':'en')}catch(e){}window.location.href=en?'/':'/en/'},
+    toggleLang:function(){var en=document.body.dataset.lang==='en';try{localStorage.setItem('kk-lang',en?'fr':'en')}catch(e){}var p=location.pathname;window.location.href=en?(p.replace(/^\/en/,'')||'/'):'/en'+(p==='/index.html'?'/':p)},
     prevReview:function(){rail('rail-avis',-1)},nextReview:function(){rail('rail-avis',1)},
     prevClients:function(){rail('rail-clients',-1)},nextClients:function(){rail('rail-clients',1)}
   };
@@ -23,7 +23,7 @@
   var saved=null;try{saved=localStorage.getItem('kk-lang')}catch(e){}
   var nav=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();
   var ref=document.referrer&&document.referrer.indexOf(location.host)>-1;
-  if(!saved&&!ref){var want=nav.indexOf('fr')===0?'fr':'en';if(want==='en'&&!isEn){location.replace('/en/');return}if(want==='fr'&&isEn){location.replace('/');return}}
+  if(!saved&&!ref){var want=nav.indexOf('fr')===0?'fr':'en';var p=location.pathname;if(want==='en'&&!isEn){location.replace('/en'+(p==='/index.html'?'/':p));return}if(want==='fr'&&isEn){location.replace(p.replace(/^\/en/,'')||'/');return}}
   var f=document.getElementById('contact-form');
   if(f){f.addEventListener('submit',function(e){e.preventDefault();var btn=f.querySelector('button[type=submit]');btn.disabled=true;
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
