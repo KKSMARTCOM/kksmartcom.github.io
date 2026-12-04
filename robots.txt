@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kksmartcom.com/sitemap.xml
