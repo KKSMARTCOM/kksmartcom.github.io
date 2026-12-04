@@ -2,7 +2,7 @@
 
    AJOUTER UN ARTICLE (LinkedIn Pulse) : ajoutez une ligne EN HAUT de KK_ARTICLES
      { date: 'AAAA-MM-JJ', titre: 'Titre', url: 'https://...linkedin.com/pulse/...', theme: 'coulisses' }
-     themes possibles : coulisses, tendances, evenements, conseils
+     themes possibles : clients, coulisses, tendances, evenements, conseils
 
    AJOUTER UN POST : sur LinkedIn, menu « ... » du post > « Intégrer ce post »,
      copiez le code urn:li:... du lien et ajoutez-le EN HAUT de KK_LINKEDIN_POSTS. */
@@ -12,7 +12,7 @@ var KK_ARTICLES = [
   { date: '2026-11-26', titre: 'LinkedIn : les dernières nouveautés qui font évoluer la plateforme professionnelle', url: 'https://fr.linkedin.com/pulse/linkedin-les-derni%C3%A8res-nouveaut%C3%A9s-qui-font-%C3%A9voluer-la-plateforme-en46f', theme: 'tendances' },
   { date: '2026-11-19', titre: "Photoshop et Premiere passent à l'IA : les créatifs doivent-ils revoir leur méthode de travail ?", url: 'https://fr.linkedin.com/pulse/photoshop-et-premiere-passent-%C3%A0-lia-les-cr%C3%A9atifs-doivent-ils-n0iif', theme: 'tendances' },
   { date: '2026-11-05', titre: 'Retour sur notre sortie de mi-semestre', url: 'https://fr.linkedin.com/pulse/retour-sur-notre-sortie-de-mi-semestre-une-journ%C3%A9e-partage-kx4pf', theme: 'coulisses' },
-  { date: '2026-10-29', titre: "Retour sur le 8e Congrès des Experts-Comptables de l'UEMOA", url: 'https://fr.linkedin.com/pulse/retour-sur-le-8e-congr%C3%A8s-des-experts-comptables-de-luemoa-b131f', theme: 'evenements' },
+  { date: '2026-10-29', titre: "Retour sur le 8e Congrès des Experts-Comptables de l'UEMOA", url: 'https://fr.linkedin.com/pulse/retour-sur-le-8e-congr%C3%A8s-des-experts-comptables-de-luemoa-b131f', theme: 'clients' },
   { date: '2026-10-22', titre: 'Publicité urbaine : quand les façades deviennent des espaces de communication', url: 'https://fr.linkedin.com/pulse/publicit%C3%A9-urbaine-quand-les-fa%C3%A7ades-deviennent-des-espaces-70zhf', theme: 'tendances' },
   { date: '2026-10-15', titre: "Instagram Edits : l'IA au service de la création de contenu", url: 'https://fr.linkedin.com/pulse/instagram-edits-lintelligence-artificielle-au-service-de-la-dip2f', theme: 'tendances' },
   { date: '2026-10-08', titre: 'Quand le brief passe de main en main', url: 'https://fr.linkedin.com/pulse/quand-le-brief-passe-de-main-en-les-coulisses-dun-projet-chez-yfjaf', theme: 'coulisses' },
@@ -21,6 +21,13 @@ var KK_ARTICLES = [
   { date: '2026-07-02', titre: 'Créativité et rigueur : les deux piliers de notre processus de travail', url: 'https://fr.linkedin.com/pulse/cr%C3%A9ativit%C3%A9-et-rigueur-les-deux-piliers-de-notre-processus-travail-mlhef', theme: 'coulisses' },
   { date: '2026-05-21', titre: 'Dans les coulisses de nos productions : entre créativité et réalité', url: 'https://fr.linkedin.com/pulse/dans-les-coulisses-de-nos-productions-entre-cr%C3%A9ativit%C3%A9-et-r%C3%A9alit%C3%A9-1vebf', theme: 'coulisses' },
   { date: '2026-04-23', titre: 'Le carême à KK SMART COM : défis et partage', url: 'https://fr.linkedin.com/pulse/le-car%C3%AAme-%C3%A0-kk-smart-com-d%C3%A9fis-et-partage-kksmartcom-q65cf', theme: 'coulisses' },
+  { date: '2026-09-24', titre: 'NIARIC : construire une communication qui reflète son expertise', url: 'https://fr.linkedin.com/pulse/niaric-construire-une-communication-qui-refl%C3%A8te-son-expertise-il9kf', theme: 'clients' },
+  { date: '2026-08-20', titre: "KZ Architectes et Associés : quand l'identité digitale reflète une vision de l'architecture", url: 'https://fr.linkedin.com/pulse/kz-architectes-et-associ%C3%A9s-quand-lidentit%C3%A9-digitale-refl%C3%A8te-ngraf', theme: 'clients' },
+  { date: '2026-07-23', titre: 'EcoMoov : repenser la mobilité à travers une communication plus moderne', url: 'https://fr.linkedin.com/pulse/ecomoov-repenser-la-mobilit%C3%A9-%C3%A0-travers-une-communication-plus-fgkrf', theme: 'clients' },
+  { date: '2026-06-18', titre: "Couverture de la première session des Journées Techniques du DECOFI 2026 de l'OECCA-Bénin", url: 'https://fr.linkedin.com/pulse/retour-sur-la-couverture-de-premi%C3%A8re-session-des-journ%C3%A9es-techniques-uni0e', theme: 'clients' },
+  { date: '2026-05-07', titre: 'Chic Tuk Tuk : quand la communication devient un levier de croissance', url: 'https://fr.linkedin.com/pulse/chic-tuk-quand-la-communication-devient-un-levier-de-croissance-ztf5f', theme: 'clients' },
+  { date: '2026-04-09', titre: "Couverture de la campagne de lutte contre l'exercice illégal de la profession comptable : OECCA-Bénin", url: 'https://www.linkedin.com/pulse/couverture-de-la-campagne-lutte-contre-lexercice-ill%C3%A9gal-profession-ajfsf', theme: 'clients' },
+  { date: '2026-03-12', titre: 'Revivez la virée Women Trip : moments forts et anecdotes', url: 'https://fr.linkedin.com/pulse/revivez-la-vir%C3%A9e-women-trip-moments-forts-et-anecdotes-kksmartcom-s8vle', theme: 'clients' },
   { date: '2023-11', titre: 'La TVA de 18 % sur les publicités Facebook au Bénin', url: 'https://www.linkedin.com/pulse/la-tva-sur-les-publicit%C3%A9s-facebook-au-b%C3%A9nin-ce-que-vous-devez-coy2e', theme: 'conseils' }
 ];
 
@@ -32,6 +39,7 @@ var KK_LINKEDIN_POSTS = [
   var box = document.getElementById('linkedin-posts'); if (!box) return;
   var en = document.body.dataset.lang === 'en';
   var THEMES = {
+    clients: { fr: 'Cas clients', en: 'Client stories', c: '#FF0062' },
     coulisses: { fr: 'Coulisses', en: 'Behind the scenes', c: '#FBBC05' },
     tendances: { fr: 'Tendances', en: 'Trends', c: '#4285F4' },
     evenements: { fr: 'Événements', en: 'Events', c: '#FF0062' },
