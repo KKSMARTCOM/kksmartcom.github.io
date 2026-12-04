@@ -9,7 +9,7 @@
   var actions={
     toggleServices:function(b){toggle('menu-services',b)},
     toggleCompany:function(b){toggle('menu-entreprise',b)},
-    toggleLang:function(){var l=$('#lang-label');if(l&&l.textContent==='FRA'){window.location.href='kksmartcom.com/indexen.html'}},
+    toggleLang:function(){var en=document.body.dataset.lang==='en';try{localStorage.setItem('kk-lang',en?'fr':'en')}catch(e){}window.location.href=en?'/':'/en/'},
     prevReview:function(){rail('rail-avis',-1)},nextReview:function(){rail('rail-avis',1)},
     prevClients:function(){rail('rail-clients',-1)},nextClients:function(){rail('rail-clients',1)}
   };
@@ -18,12 +18,16 @@
     if(!e.target.closest('#menu-services,#menu-entreprise,[data-action]')){['menu-services','menu-entreprise'].forEach(function(x){var m=document.getElementById(x);if(m)m.setAttribute('hidden','')})}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){['menu-services','menu-entreprise'].forEach(function(x){var m=document.getElementById(x);if(m)m.setAttribute('hidden','')})}});
   document.querySelectorAll('.kk-year').forEach(function(y){y.textContent=new Date().getFullYear()});
-  var lang=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();
-  var l=$('#lang-label');if(l)l.textContent=lang.indexOf('fr')===0?'FRA':'ENG';
+  var isEn=document.body.dataset.lang==='en';
+  var l=$('#lang-label');if(l)l.textContent=isEn?'ENG':'FRA';
+  var saved=null;try{saved=localStorage.getItem('kk-lang')}catch(e){}
+  var nav=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();
+  var ref=document.referrer&&document.referrer.indexOf(location.host)>-1;
+  if(!saved&&!ref){var want=nav.indexOf('fr')===0?'fr':'en';if(want==='en'&&!isEn){location.replace('/en/');return}if(want==='fr'&&isEn){location.replace('/');return}}
   var f=document.getElementById('contact-form');
   if(f){f.addEventListener('submit',function(e){e.preventDefault();var btn=f.querySelector('button[type=submit]');btn.disabled=true;
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
-      if(r.ok){f.reset();var ok=document.getElementById('form-ok');if(ok)ok.removeAttribute('hidden')}else{btn.textContent='Envoi impossible, écrivez-nous sur WhatsApp'}
+      if(r.ok){f.reset();var ok=document.getElementById('form-ok');if(ok)ok.removeAttribute('hidden')}else{btn.textContent=isEn?'Could not send, please message us on WhatsApp':'Envoi impossible, écrivez-nous sur WhatsApp'}
     }).catch(function(){}).then(function(){btn.disabled=false})})}
   // Google Tag Manager
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-NG5S546');
