@@ -56,16 +56,31 @@ var KK_LINKEDIN_POSTS = [
   box.className = ''; box.innerHTML = '';
   var arts = KK_ARTICLES.filter(function (a) { return /^https:\/\/([a-z]+\.)?linkedin\.com\/pulse\//.test(a.url); })
     .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  var postsBlock = [];
   if (arts.length) {
-    box.appendChild(heading(en ? 'Articles' : 'Articles'));
+    box.appendChild(heading('Articles'));
+    // Filtres par thème (seulement les thèmes utilisés)
+    var used = [];
+    Object.keys(THEMES).forEach(function (k) { if (arts.some(function (a) { return a.theme === k; })) used.push(k); });
+    var bar = el('div', 'kk-filters'); bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', en ? 'Filter articles by topic' : 'Filtrer les articles par thème');
+    var buttons = {};
+    function addBtn(key, label, count) {
+      var b = el('button', 'kk-filter', label + ' (' + count + ')'); b.type = 'button'; b.dataset.theme = key;
+      b.addEventListener('click', function () { apply(key, true); });
+      buttons[key] = b; bar.appendChild(b);
+    }
+    addBtn('all', en ? 'All' : 'Tous', arts.length);
+    used.forEach(function (k) { addBtn(k, en ? THEMES[k].en : THEMES[k].fr, arts.filter(function (a) { return a.theme === k; }).length); });
+    box.appendChild(bar);
     var grid = el('div', 'kk-posts');
     arts.forEach(function (a) {
       var t = THEMES[a.theme] || THEMES.coulisses;
       var card = el('a', 'kk-article');
-      card.href = a.url; card.target = '_blank'; card.rel = 'noopener noreferrer';
+      card.href = a.url; card.target = '_blank'; card.rel = 'noopener noreferrer'; card.dataset.theme = a.theme;
       var top = el('div', 'kk-article-top');
       var tag = el('span', 'kk-article-tag', en ? t.en : t.fr); tag.style.background = t.c;
-      if (t.c === '#4285F4' || t.c === '#FF0062' || t.c === '#414042') tag.style.color = '#FFFFFF';
+      if (t.c !== '#FBBC05') tag.style.color = '#FFFFFF';
       top.appendChild(tag);
       top.appendChild(el('span', 'kk-article-date', fmt(a.date)));
       card.appendChild(top);
@@ -74,11 +89,20 @@ var KK_LINKEDIN_POSTS = [
       grid.appendChild(card);
     });
     box.appendChild(grid);
+    var apply = function (key, fromClick) {
+      if (key !== 'all' && used.indexOf(key) < 0) key = 'all';
+      Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute('aria-pressed', k === key ? 'true' : 'false'); });
+      Array.prototype.forEach.call(grid.children, function (c) { c.hidden = !(key === 'all' || c.dataset.theme === key); });
+      postsBlock.forEach(function (n) { n.hidden = key !== 'all'; });
+      if (fromClick && window.history && history.replaceState) history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
+    };
+    window.addEventListener('hashchange', function () { apply(location.hash.slice(1) || 'all'); box.scrollIntoView({ behavior: 'smooth' }); });
+    setTimeout(function () { var h = location.hash.slice(1); apply(h || 'all'); if (h) box.scrollIntoView(); }, 0);
   }
   var posts = KK_LINKEDIN_POSTS.filter(function (u) { return /^urn:li:(ugcPost|share|activity):\d+$/.test(u); });
   if (posts.length) {
-    box.appendChild(heading(en ? 'Posts' : 'Publications'));
-    var g2 = el('div', 'kk-posts');
+    var ph = heading(en ? 'Posts' : 'Publications'); box.appendChild(ph);
+    var g2 = el('div', 'kk-posts'); postsBlock.push(ph, g2);
     posts.forEach(function (urn) {
       var card = el('article', 'kk-post');
       var f = document.createElement('iframe');
