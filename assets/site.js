@@ -25,10 +25,28 @@
   var ref=document.referrer&&document.referrer.indexOf(location.host)>-1;
   if(!saved&&!ref){var want=nav.indexOf('fr')===0?'fr':'en';var p=location.pathname;if(want==='en'&&!isEn){location.replace('/en'+(p==='/index.html'?'/':p));return}if(want==='fr'&&isEn){location.replace(p.replace(/^\/en/,'')||'/');return}}
   var f=document.getElementById('contact-form');
-  if(f){f.addEventListener('submit',function(e){e.preventDefault();var btn=f.querySelector('button[type=submit]');btn.disabled=true;
-    fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
-      if(r.ok){f.reset();var ok=document.getElementById('form-ok');if(ok)ok.removeAttribute('hidden')}else{btn.textContent=isEn?'Could not send, please message us on WhatsApp':'Envoi impossible, écrivez-nous sur WhatsApp'}
-    }).catch(function(){}).then(function(){btn.disabled=false})})}
+  if(f){
+    var MAIL='hello@kksmartcom.com', WA='2290156141438', mode='mail';
+    f.querySelectorAll('button[data-send]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.send})});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=function(n){return (f.elements[n].value||'').trim()};
+      var err=document.getElementById('form-err');
+      var missing=['prenom','nom','objet','message'].filter(function(n){return !v(n)});
+      if(missing.length){err.textContent=isEn?'Please fill in your first name, last name, subject and message.':'Merci de renseigner votre prénom, votre nom, l’objet et votre message.';err.hidden=false;f.elements[missing[0]].focus();return}
+      err.hidden=true;
+      var who=v('prenom')+' '+v('nom');
+      var subject=(isEn?'[Website] ':'[Site web] ')+v('objet')+' – '+who;
+      var body=(isEn?'Hello KK SMART COM,':'Bonjour KK SMART COM,')+'\n\n'+v('message')+'\n\n'+who+'\n'+(isEn?'Sent from kksmartcom.com':'Envoyé depuis kksmartcom.com');
+      if(mode==='whatsapp'){
+        window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(v('objet')+'\n\n'+body),'_blank','noopener');
+      }else{
+        window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      }
+      var ok=document.getElementById('form-ok');if(ok){var d=ok.lastElementChild;if(mode==='whatsapp'){d.textContent=isEn?'WhatsApp has opened with your message filled in: just press Send.':'WhatsApp s\u2019est ouvert avec votre message rempli : il ne vous reste qu\u2019à appuyer sur Envoyer.'}ok.hidden=false}
+      if(window.dataLayer)window.dataLayer.push({event:'contact_'+mode,objet:v('objet')});
+    });
+  }
   // Google Tag Manager
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-NG5S546');
 })();
