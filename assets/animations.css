@@ -1,0 +1,85 @@
+/* Animations reprises de l'ancien site KK SMART COM : curseur, boutons, flèches, apparitions */
+
+/* ---------- Curseur personnalisé (ordinateurs uniquement) ---------- */
+#kk-cursor{position:fixed;left:0;top:0;width:20px;height:20px;border:2px solid #FF0062;border-radius:50%;
+  pointer-events:none;z-index:10000;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;
+  font:700 13px Montserrat,sans-serif;color:#1F2122;white-space:nowrap;opacity:0;
+  transition:width .3s,height .3s,background-color .3s,border-color .3s,opacity .3s}
+#kk-cursor.on{opacity:1}
+#kk-cursor.link{width:64px;height:64px;background:#FFFFFF;border-color:transparent;mix-blend-mode:difference}
+#kk-cursor.voir{width:84px;height:84px;background:#FF0062;border-color:#FF0062}
+#kk-cursor.talk{width:96px;height:96px;background:#FBBC05;border-color:#FBBC05}
+#kk-cursor.dark{border-color:#FFFFFF}
+#kk-cursor span{opacity:0;transition:opacity .2s}
+#kk-cursor.voir span,#kk-cursor.talk span{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  html.kk-cursor-on,html.kk-cursor-on a,html.kk-cursor-on button,html.kk-cursor-on label{cursor:none}
+  html.kk-cursor-on input,html.kk-cursor-on textarea,html.kk-cursor-on select{cursor:text}
+}
+
+/* ---------- Boutons « pilule » : couleur au survol, léger soulèvement ---------- */
+a[style*="border-radius: 999px"],button[style*="border-radius: 999px"],button[type="submit"],.kk-filter,.kk-rdv-float,.kk-float{
+  transition:background-color .3s,color .3s,border-color .3s,transform .25s,box-shadow .3s!important}
+a[style*="border-radius: 999px"]:hover,button[style*="border-radius: 999px"]:hover,button[type="submit"]:hover{
+  transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18);opacity:1!important}
+a[style*="border-radius: 999px"]:active,button[style*="border-radius: 999px"]:active,button[type="submit"]:active{transform:translateY(0) scale(.97)}
+/* bleu -> rose, comme l'ancien site */
+a[style*="background: #4285F4"]:hover{background:#FF0062!important;color:#FFFFFF!important}
+/* rose -> noir */
+a[style*="background: #FF0062"][style*="border-radius: 999px"]:hover{background:#1F2122!important;color:#FF0062!important}
+/* jaune -> rose */
+a[style*="background: #FBBC05"]:hover{background:#FF0062!important;color:#FFFFFF!important}
+/* noir -> rose */
+a[style*="background: #1F2122"][style*="border-radius: 999px"]:hover,.kk-rdv-float:hover,.kk-float:hover{background:#FF0062!important;color:#FFFFFF!important}
+.kk-float:hover svg{stroke:#FFFFFF}
+/* blanc -> jaune */
+a[style*="background: #FFFFFF"][style*="border-radius: 999px"]:hover,button[type="submit"][style*="background: #FFFFFF"]:hover{background:#FBBC05!important;color:#1F2122!important}
+/* contour blanc ou gris -> rempli */
+a[style*="border: 1.5px solid #FFFFFF"]:hover,a[style*="border: 1px solid #55585A"]:hover{background:#FFFFFF!important;color:#1F2122!important;border-color:#FFFFFF!important}
+.kk-filter:hover{transform:translateY(-2px)}
+
+/* ---------- Grand rond « Tous nos projets » : remplissage depuis le centre ---------- */
+a[style*="width: 164px; height: 164px"]{position:relative;overflow:hidden;transition:color .4s,transform .3s!important}
+a[style*="width: 164px; height: 164px"]::before{content:"";position:absolute;inset:0;border-radius:50%;background:#1F2122;transform:scale(0);transition:transform .5s ease}
+a[style*="width: 164px; height: 164px"]:hover::before{transform:scale(1)}
+a[style*="width: 164px; height: 164px"]:hover{color:#FF0062!important;opacity:1!important}
+a[style*="width: 164px; height: 164px"]>*{position:relative;z-index:1}
+
+/* ---------- Grand bandeau « Parlons de votre projet » ---------- */
+a[style*="border: 2px solid #FBBC05"]{transition:background-color .4s,color .4s,letter-spacing .4s!important}
+a[style*="border: 2px solid #FBBC05"]:hover{background:#FBBC05!important;color:#1F2122!important;opacity:1!important}
+
+/* ---------- Flèches qui glissent ---------- */
+.kk-arr{display:inline-block;transition:transform .3s ease}
+a:hover .kk-arr,button:hover .kk-arr{transform:translateX(4px)}
+a:hover .kk-arr.diag,button:hover .kk-arr.diag{transform:translate(3px,-3px)}
+
+/* ---------- Icônes : rendez-vous de l'en-tête, réseaux sociaux, flèches des carrousels ---------- */
+header a[aria-label="Prendre rendez-vous"],header a[aria-label="Book a meeting"]{transition:transform .25s,background-color .3s!important}
+header a[aria-label="Prendre rendez-vous"]:hover,header a[aria-label="Book a meeting"]:hover{transform:scale(1.08) rotate(-6deg);background:#FBBC05!important;opacity:1!important}
+footer a[aria-label]{transition:transform .25s!important}
+footer a[aria-label]:hover{transform:translateY(-3px) scale(1.08);opacity:1!important}
+button[data-action^="prev"],button[data-action^="next"]{transition:background-color .3s,color .3s,border-color .3s!important}
+button[data-action^="prev"]:hover,button[data-action^="next"]:hover{background:#FFFFFF!important;color:#1F2122!important;border-color:#FFFFFF!important}
+
+/* ---------- Liens du menu et du pied de page : soulignement animé ---------- */
+header nav a,header nav button,footer a:not([aria-label]){background-image:linear-gradient(currentColor,currentColor);background-size:0 2px;background-repeat:no-repeat;background-position:0 88%;transition:background-size .3s ease!important}
+header nav a:hover,header nav button:hover,footer a:not([aria-label]):hover{background-size:100% 2px;opacity:1!important}
+
+/* ---------- Cartes (projets, clients, avis) ---------- */
+article img{transition:transform .6s ease}
+article:hover img{transform:scale(1.03)}
+article{overflow:hidden}
+.kk-rail>div{transition:border-color .3s,transform .3s}
+.kk-rail>div:hover{border-color:#FBBC05!important;transform:translateY(-4px)}
+
+/* ---------- Apparition au défilement (titres et blocs) ---------- */
+html.kk-js .kk-reveal{opacity:0;transform:translate3d(0,40px,0);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+html.kk-js .kk-reveal.in{opacity:1;transform:none}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  html.kk-js .kk-reveal{opacity:1;transform:none}
+  #kk-cursor{display:none}
+}
