@@ -76,3 +76,27 @@
     }, { passive: true });
   });
 })();
+
+/* Vidéo d'accueil : version légère sur mobile ou connexion lente, lecture relancée si le navigateur l'a bloquée */
+(function () {
+  function start() {
+    var v = document.getElementById('kk-hero-video'); if (!v) return;
+    var c = navigator.connection || {};
+    var small = window.innerWidth < 760 || c.saveData || /(^|-)2g$/.test(c.effectiveType || '');
+    if (small && v.dataset.small && v.getAttribute('src') !== v.dataset.small) { v.src = v.dataset.small; v.load(); }
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    tryPlay();
+    v.addEventListener('canplay', tryPlay, { once: true });
+    // relance au premier geste si le navigateur a bloqué la lecture (mode économie d'énergie…)
+    ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function once() { if (v.paused) tryPlay(); window.removeEventListener(ev, once); }, { passive: true });
+    });
+    // pause quand la vidéo n'est plus visible, reprise quand elle revient
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) tryPlay(); else v.pause(); }, { threshold: 0.1 }).observe(v);
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
